@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  COLLABORATOR
+  VIEWER
+}
+
+enum InviteRole {
+  COLLABORATOR
+  VIEWER
+}
+
+enum SplitType {
+  EQUAL
+  PERCENTAGE
+  CUSTOM
+}
+
+enum ActivityCategory {
+  ACCOMMODATION
+  FOOD
+  TRANSPORT
+  SIGHTSEEING
+  ACTIVITY
+  OTHER
+}
+
+enum MediaType {
+  IMAGE
+  DOCUMENT
+}
+
+enum FeedAction {
+  TRIP_CREATED
+  TRIP_UPDATED
+  MEMBER_JOINED
+  MEMBER_REMOVED
+  DAY_ADDED
+  ACTIVITY_ADDED
+  ACTIVITY_UPDATED
+  ACTIVITY_REMOVED
+  EXPENSE_ADDED
+  EXPENSE_UPDATED
+  SETTLEMENT_CREATED
+  SETTLEMENT_PAID
+}
+
+enum NotificationType {
+  TRIP_INVITE
+  MEMBER_JOINED
+  EXPENSE_ADDED
+  SETTLEMENT_REQUEST
+  SETTLEMENT_PAID
+  DEPARTURE_REMINDER
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String
+  avatarUrl     String?
+  passwordHash  String?
+  googleId      String?  @unique
+  refreshToken  String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
