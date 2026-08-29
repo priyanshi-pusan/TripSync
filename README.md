@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nx Angular Repository
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
@@ -282,3 +283,6 @@ Join the Nx community:
 - [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [YouTube](https://www.youtube.com/@nxdevtools)
 - [Blog](https://nx.dev/blog)
+=======
+# TripSync
+>>>>>>> 899742a21a0ea63ee38c8bdb7c3ddfd0a65ac0bb
